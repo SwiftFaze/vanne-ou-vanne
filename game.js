@@ -16,7 +16,6 @@ const stageValve  = document.getElementById("stageValve");
 
 const revealBtn       = document.getElementById("revealBtn");
 const hintText        = document.getElementById("hintText");
-const unlimitedToggle = document.getElementById("unlimitedToggle");
 
 const jokeSetup     = document.getElementById("jokeSetup");
 const punchlineText = document.getElementById("punchlineText");
@@ -112,7 +111,6 @@ function displayJoke(data) {
 
   if (unlimitedMode) {
     showOnly(stageIdle, stageJoke);
-    revealBtn.disabled = false;
     revealBtn.textContent = "Tirer au sort";
   } else {
     showOnly(stageJoke);
@@ -159,7 +157,6 @@ function displayValve(imgData) {
 
   if (unlimitedMode) {
     showOnly(stageIdle, stageValve);
-    revealBtn.disabled = false;
     revealBtn.textContent = "Tirer au sort";
   } else {
     showOnly(stageValve);
@@ -168,8 +165,7 @@ function displayValve(imgData) {
 }
 
 async function reveal() {
-  revealBtn.disabled = true;
-  revealBtn.textContent = "…";
+
 
   const isJoke = unlimitedMode ? Math.random() < 0.5 : isDailyJoke();
 
@@ -212,21 +208,19 @@ punchlineBtn.addEventListener("click", () => {
 function enableUnlimited() {
   unlimitedMode = true;
   hintText.textContent = "Mode infini - relancer autant de fois que vous voulez";
-  revealBtn.disabled = false;
   revealBtn.hidden = false;
   revealBtn.textContent = "Tirer au sort";
   reveal();
 
 }
 
-unlimitedToggle.addEventListener("click", enableUnlimited);
+
 
 function restoreState(state) {
   if (state.type === "joke") {
     displayJoke({ blague: state.blague, reponse: state.reponse });
 
   } else {
-    // Valve
     const imgData = state.imgUrl
       ? { url: state.imgUrl, title: state.imgTitle || "Valve", creator: state.imgCreator || null, license_url: state.imgLicense || null }
       : null;
@@ -250,7 +244,7 @@ function restoreState(state) {
 
 (function init() {
   revealBtn.addEventListener("click", reveal);
-
+enableUnlimited();
   const state = loadState();
   if (state) {
     revealBtn.hidden = true;
