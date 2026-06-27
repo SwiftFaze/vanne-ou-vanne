@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanne ou Vanne ?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="container">
+
+  <header>
+    <h1 class="title">
+      <span class="word">Vanne</span>
+      <span class="ou">ou</span>
+      <span class="word">Vanne?</span>
+    </h1>
+  </header>
+
+
+  <div id="stageIdle">
+    <button id="revealBtn" class="reveal-btn">Tirer au sort</button>
+    <p id="hintText" class="hint">
+      <button id="unlimitedToggle" class="link-btn">Mode infini</button>
+    </p>
+  </div>
+
+
+
+  <div id="stageJoke" hidden>
+    <div class="result-card">
+      <p id="jokeSetup" class="joke-setup"></p>
+      <div id="puncCurtain">
+        <button id="punchlineBtn" class="ghost-btn">Voir la chute</button>
+      </div>
+      <p id="punchlineText" class="punchline"></p>
+
+    </div>
+  </div>
+
+
+  <div id="stageValve" hidden>
+    <div class="result-card">
+      <p id="valveLoader" class="valve-loader" hidden></p>
+      <img id="valveImg" class="valve-img" hidden alt="Vanne industrielle" />
+      <p id="valveCaption" class="valve-caption" hidden></p>
+    </div>
+  </div>
+
+</main>
+<script src="game.js"></script>
+</body>
+</html>
