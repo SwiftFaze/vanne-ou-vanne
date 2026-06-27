@@ -1,10 +1,16 @@
 :root {
-  --color-com-1: oklch(97.6% 0.013 258);
-  --color-com-2: oklch(80.4% 0.011 78.5);
-  --color-com-3: oklch(73.6% 0.015 258);
-  --color-com-4: oklch(62.4% 0.01 258);
-  --color-com-5: oklch(56.4% 0.008 78.5);
-  --color-com-6: oklch(79.6% 0.005 78.5);
+--color-com-1: oklch(91.2% 0.018 249);
+--color-com-1-contrast: #000;
+--color-com-2: oklch(95% 0.051 105);
+--color-com-2-contrast: #000;
+--color-com-3: oklch(61.3% 0.025 169);
+--color-com-3-contrast: #000;
+--color-com-4: oklch(75.5% 0.044 141);
+--color-com-4-contrast: #000;
+--color-com-5: oklch(75.5% 0.044 141);
+--color-com-5-contrast: #000;
+--color-com-6: oklch(75.5% 0.044 141);
+--color-com-6-contrast: #000;
 
   --bg:      var(--color-com-1);
   --surface: #fff;
@@ -66,16 +72,14 @@ body {
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
-  background: var(--accent);
   color: #000;
   border: none;
-  border-radius: 100px;
-  padding: .65rem 1.9rem;
+  border-radius: 1em;
+  padding: .65em 2em;
   cursor: pointer;
-  transition: background .15s, opacity .15s;
+  background-color: var(--color-com-1);
 }
 .reveal-btn:hover { background: var(--color-com-3); }
-.reveal-btn:disabled { opacity: .4; cursor: default; }
 
 .hint {
   font-size: .78rem;
@@ -111,10 +115,7 @@ body {
   gap: 1rem;
   animation: fade-up .35s ease forwards;
 }
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+
 
 .result-tag {
   font-size: .7rem;
@@ -135,8 +136,6 @@ body {
   font-size: .95rem;
   color: var(--muted);
   line-height: 1.65;
-  border-left: 3px solid var(--accent);
-  padding-left: .85rem;
 }
 
 .valve-loader {
