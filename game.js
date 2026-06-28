@@ -1,5 +1,5 @@
 const API_JOKE      = "https://blague-api.vercel.app/api?mode=dev";
-const API_OPENVERSE = "https://api.openverse.org/v1/images/?q=pipe+valves&page_size=20&page=";
+const API_OPENVERSE = "https://api.openverse.org/v1/images/?q=pipe+valves+taps&page_size=20&page=";
 const MAX_PAGES     = 12;
 
 const SESSION_SALT = (() => {
